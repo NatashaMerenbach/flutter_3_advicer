@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class CustomButton extends StatelessWidget {
   const CustomButton({
     super.key,
@@ -20,13 +19,16 @@ class CustomButton extends StatelessWidget {
       child: Material(
         elevation: 20,
         borderRadius: BorderRadius.circular(15),
-        child: Container(     
+        child: Container(
           decoration: BoxDecoration(
             color: themeData.colorScheme.secondary,
             borderRadius: BorderRadius.circular(15),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 10.0),
+            padding: const EdgeInsets.symmetric(
+              vertical: 15.0,
+              horizontal: 10.0,
+            ),
             child: Text(
               isLoading ? 'Getting Advice...' : 'Get Advice',
               style: themeData.textTheme.headlineLarge,

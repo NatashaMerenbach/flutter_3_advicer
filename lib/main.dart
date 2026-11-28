@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
           darkTheme: AppTheme.darkTheme,
           debugShowCheckedModeBanner: false,
           showSemanticsDebugger: false,
-          home: const AdvicerPage(),
+          home: const AdvicerPageWrapperPrivider(),
         );
       },
     );

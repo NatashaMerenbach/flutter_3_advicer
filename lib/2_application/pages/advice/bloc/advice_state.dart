@@ -1,17 +1,28 @@
-sealed class AdviceState {}
+import 'package:equatable/equatable.dart';
 
-final class AdviceInitial extends AdviceState {}
+sealed class AdvicerState extends Equatable {
+  const AdvicerState();
 
-final class AdviceLoading extends AdviceState {}
-
-final class AdviceLoaded extends AdviceState {
-  AdviceLoaded(this.advice);
-
-  final String advice;
+  @override
+  List<Object?> get props => [];
 }
 
-final class AdviceError extends AdviceState {
-  AdviceError(this.message);
+final class AdvicerInitial extends AdvicerState {}
+
+final class AdvicerLoading extends AdvicerState {}
+
+final class AdvicerLoaded extends AdvicerState {
+  const AdvicerLoaded(this.advice);
+
+  final String advice;
+  @override
+  List<Object?> get props => [advice];
+}
+
+final class AdvicerError extends AdvicerState {
+  const AdvicerError(this.message);
 
   final String message;
+  @override
+  List<Object?> get props => [message];
 }

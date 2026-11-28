@@ -3,11 +3,16 @@ import 'package:flutter_3_advicer/2_application/pages/advice/bloc/advice_state.d
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 
-class AdviceBloc extends Bloc<AdviceEvent, AdviceState> {
-  AdviceBloc() : super(AdviceInitial()) {
+class AdvicerBloc extends Bloc<AdviceEvent, AdvicerState> {
+  AdvicerBloc() : super(AdvicerInitial()) {
     on<AdviceRequestedEvent>((event, emit) async {
-      emit(AdviceLoading());
-      debugPrint('AdviceRequestedEvent received. Fetching advice...');
+      if (state is AdvicerLoading) return;
+      emit(AdvicerLoading());
+      debugPrint('fake fetching advice...');
+      await Future.delayed(const Duration(seconds: 3), () {});
+      debugPrint('fake advice fetched!');
+      //emit(AdvicerLoaded('fake advice to test'));
+      emit(AdvicerError('fake error message'));
     });
   }
 }
