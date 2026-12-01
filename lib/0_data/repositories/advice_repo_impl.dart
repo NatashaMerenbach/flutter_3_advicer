@@ -7,8 +7,8 @@ import 'package:flutter_3_advicer/1_domain/failures/failures.dart';
 import 'package:flutter_3_advicer/0_data/exceptions/exceptions.dart';
 
 class AdviceRepoImpl implements AdviceRepo {
-  final AdviceRemoteDataSource adviceRemoteDatasource =
-      AdviceRemoteDatasourceImpl();
+  AdviceRepoImpl({required this.adviceRemoteDatasource});
+  AdviceRemoteDataSource adviceRemoteDatasource;
   @override
   Future<Either<Failure, AdviceEntity>> getAdviceFromDataSource() async {
     try {

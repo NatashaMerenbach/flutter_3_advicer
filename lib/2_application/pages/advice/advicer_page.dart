@@ -6,6 +6,7 @@ import 'package:flutter_3_advicer/2_application/pages/advice/widgets/custom_butt
 import 'package:flutter_3_advicer/2_application/pages/advice/widgets/error_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_3_advicer/2_application/pages/advice/widgets/advice_field.dart';
+import 'package:flutter_3_advicer/injection.dart';
 
 class AdvicerPageWrapperPrivider extends StatelessWidget {
   const AdvicerPageWrapperPrivider({super.key});
@@ -13,7 +14,7 @@ class AdvicerPageWrapperPrivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AdvicerCubit(),
+      create: (context) => sl<AdvicerCubit>(),
       child: const AdvicerPage(),
     );
   }

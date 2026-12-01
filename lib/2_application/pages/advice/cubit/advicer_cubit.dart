@@ -7,8 +7,8 @@ import 'package:flutter_3_advicer/1_domain/usecases/advice_usecases.dart';
 part 'advicer_state.dart';
 
 class AdvicerCubit extends Cubit<AdvicerCubitState> {
-  AdvicerCubit() : super(AdvicerInitial());
-  final AdviceUsecases _adviceUsecases = AdviceUsecases();
+  AdvicerCubit({required this._adviceUsecases}) : super(AdvicerInitial());
+  final AdviceUsecases _adviceUsecases;
 
   Future<void> adviceRequested() async {
     if (isClosed || state is AdvicerLoading) return;

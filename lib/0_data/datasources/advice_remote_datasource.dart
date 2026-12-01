@@ -10,8 +10,7 @@ abstract class AdviceRemoteDataSource {
 }
 
 class AdviceRemoteDatasourceImpl implements AdviceRemoteDataSource {
-  AdviceRemoteDatasourceImpl({http.Client? client})
-    : client = client ?? http.Client();
+  AdviceRemoteDatasourceImpl({required this.client});
 
   final http.Client client;
 
